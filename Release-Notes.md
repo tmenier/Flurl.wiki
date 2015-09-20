@@ -1,4 +1,4 @@
-Flurl.Http 0.7.0
+## Flurl.Http 0.7.0
 
 * BREAKING: `FlurlHttpConfigurationOptions` renamed to `FlurlHttpSettings`.
 * BREAKING: `FlurlHttp.Configuration` renamed to `FlurlHttp.GlobalSettings`.
