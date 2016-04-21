@@ -1,7 +1,7 @@
 NOTE: This is supplemental to the release notes published on NuGet ([here](https://www.nuget.org/packages/Flurl/) and [here](https://www.nuget.org/packages/Flurl.Http/)). When a release contains breaking changes, or more changes than can be easily described in one line, those detail will be posted here, and the release note on NuGet will indicate such.
 
 ## Flurl.Http 0.9.0
-This release addresses thread safety with a shared instance of FlurlClient. ([#66](https://github.com/tmenier/Flurl/issues/66).)
+This release addresses thread safety with a shared instance of FlurlClient ([#66](https://github.com/tmenier/Flurl/issues/66)).
 * BREAKING: `FlurlClient.WithUrl` and `Url.WithClient` return _new_ instances of `FlurlClient` with shared `HttpClient`, settings, etc. The specified `Url` will be set on the new instance only. [This test change](https://github.com/tmenier/Flurl/commit/30e7806b84452affab5cab22859abdd04a2b78f3#diff-e94cb25bad334c17c200c3b5cb9948f5L54) illustrates the breaking nature of this change.
 
 ## Flurl.Http 0.7.0
