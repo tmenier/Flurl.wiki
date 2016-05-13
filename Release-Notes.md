@@ -1,5 +1,10 @@
 NOTE: This is supplemental to the release notes published on NuGet ([here](https://www.nuget.org/packages/Flurl/) and [here](https://www.nuget.org/packages/Flurl.Http/)). When a release contains breaking changes, or more changes than can be easily described in one line, those detail will be posted here, and the release note on NuGet will indicate such.
 
+## Flurl 2.0
+This release includes a major rewrite of parts of the core URL parser to address several issues and edge cases.
+* BREAKING: `QueryParamCollection` no longer implements `IDictionary`. It still supports some of the same methods such as `ContainsKey` and `this[name]` getter/setter, but others didn't make since. It now inherits from `List` and therefore supports in-place sorting, etc.
+* BREAKING: `QueryParamCollection` no longer has a `Parse` method. Query parsing must be done by creating a `Url` object.
+
 ## Flurl.Http 0.9.0
 This release addresses thread safety with a shared instance of FlurlClient ([#66](https://github.com/tmenier/Flurl/issues/66)).
 * BREAKING: `FlurlClient.WithUrl` and `Url.WithClient` now return _new_ instances of `FlurlClient` with shared `HttpClient`, settings, etc. The specified `Url` will be set on the new instance only. [This test change](https://github.com/tmenier/Flurl/commit/30e7806b84452affab5cab22859abdd04a2b78f3#diff-e94cb25bad334c17c200c3b5cb9948f5L54) illustrates the breaking nature of this change.
