@@ -5,6 +5,7 @@ This release includes a major rewrite of parts of the core URL parser to address
 * `Url` now has `Fragment` property representing everything after `#` and parses it properly. ([#29](https://github.com/tmenier/Flurl/issues/29))
 * BREAKING: `QueryParamCollection` no longer implements `IDictionary`. It still supports some of the same methods such as `ContainsKey` and `this[name]` getter/setter, but others didn't make since. It now inherits from `List` and therefore supports in-place sorting, etc.
 * BREAKING: `QueryParamCollection` no longer has a `Parse` method. Query parsing must be done by creating a `Url` object.
+* BREAKING: `string.IsUrl()` extension method replaced by `Url.IsValid(string)` static method and `Url.IsValid()` instance method.
 
 ## Flurl.Http 0.9.0
 This release addresses thread safety with a shared instance of FlurlClient ([#66](https://github.com/tmenier/Flurl/issues/66)).
