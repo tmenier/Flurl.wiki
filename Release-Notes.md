@@ -1,7 +1,7 @@
 NOTE: This is supplemental to the release notes published on NuGet ([here](https://www.nuget.org/packages/Flurl/) and [here](https://www.nuget.org/packages/Flurl.Http/)). When a release contains breaking changes, or more changes than can be easily described in one line, those detail will be posted here, and the release note on NuGet will indicate such.
 
 ## Flurl 2.0
-This release includes a major rewrite of parts of the core URL parser to address several issues and edge cases.
+This release includes a major rewrite of parts of the core URL parser in support of a few new features and to address several issues and edge cases.
 * Support for URL fragments (everything after `#`) via `Url.Fragment` and fluent `SetFragment(string)` and `RemoveFragment` methods on both `Url` and string. ([#29](https://github.com/tmenier/Flurl/issues/29))
 * `QueryParamCollection` now inherits from `List<QueryParameter>` and therefore supports in-place sorting, etc. ([#78](https://github.com/tmenier/Flurl/issues/78))
 * New `SetQueryParam(string, string, bool)` overload with `isEncoded` argument that allows declaring the value to already be encoded, hence avoiding double-encoding. Related, if string passed to `Url` constructor has a query, it is assumed to be already encoded. ([#56](https://github.com/tmenier/Flurl/issues/56))
