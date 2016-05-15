@@ -2,7 +2,7 @@ NOTE: This is supplemental to the release notes published on NuGet ([here](https
 
 ## Flurl 2.0
 This release includes a major rewrite of parts of the core URL parser to address several issues and edge cases.
-* `Url` now has `Fragment` property representing everything after `#` and parses it properly. ([#29](https://github.com/tmenier/Flurl/issues/29))
+* Support for URL fragments (everything after `#`) via `Url.Fragment` and fluent `SetFragment(string)` and `RemoveFragment` methods on both `Url` and string. ([#29](https://github.com/tmenier/Flurl/issues/29))
 * BREAKING: `QueryParamCollection` no longer implements `IDictionary`. It still supports some of the same methods such as `ContainsKey` and `this[name]` getter/setter, but others didn't make since. It now inherits from `List` and therefore supports in-place sorting, etc.
 * BREAKING: `QueryParamCollection` no longer has a `Parse` method. Query parsing must be done by creating a `Url` object.
 * BREAKING: `string.IsUrl()` extension method replaced by `Url.IsValid(string)` static method and `Url.IsValid()` instance method.
