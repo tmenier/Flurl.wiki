@@ -3,7 +3,8 @@ NOTE: This is supplemental to the release notes published on NuGet ([here](https
 ## Flurl 2.0
 This release includes a major rewrite of parts of the core URL parser to address several issues and edge cases.
 * Support for URL fragments (everything after `#`) via `Url.Fragment` and fluent `SetFragment(string)` and `RemoveFragment` methods on both `Url` and string. ([#29](https://github.com/tmenier/Flurl/issues/29))
-* BREAKING: `QueryParamCollection` no longer implements `IDictionary`. It still supports some of the same methods such as `ContainsKey` and `this[name]` getter/setter, but others didn't make since. It now inherits from `List` and therefore supports in-place sorting, etc.
+* New `SetQueryParam(string, string, bool)` overload with `isEncoded` argument that allows declaring the value to already be encoded, hence avoiding double-encoding. Related, if string passed to `Url` constructor has a query, it is assumed to be already encoded. ([#56](https://github.com/tmenier/Flurl/issues/56))
+* BREAKING: `QueryParamCollection` no longer implements `IDictionary`. It still supports some of the same methods such as `ContainsKey` and `this[name]` getter/setter, but others didn't make since. It now inherits from `List<QueryParameter>` and therefore supports in-place sorting, etc.
 * BREAKING: `QueryParamCollection` no longer has a `Parse` method. Query parsing must be done by creating a `Url` object.
 * BREAKING: `string.IsUrl()` extension method replaced by `Url.IsValid(string)` static method and `Url.IsValid()` instance method.
 
