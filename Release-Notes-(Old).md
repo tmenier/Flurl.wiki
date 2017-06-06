@@ -1,0 +1,15 @@
+_**NOTE: Current release notes have been moved to [Releases](https://github.com/tmenier/Flurl/releases).**_
+
+## Flurl.Http 0.9.0
+This release addresses thread safety with a shared instance of FlurlClient ([#66](https://github.com/tmenier/Flurl/issues/66)).
+* BREAKING: `FlurlClient.WithUrl` and `Url.WithClient` now return _new_ instances of `FlurlClient` with shared `HttpClient`, settings, etc. The specified `Url` will be set on the new instance only. [This test change](https://github.com/tmenier/Flurl/commit/30e7806b84452affab5cab22859abdd04a2b78f3#diff-e94cb25bad334c17c200c3b5cb9948f5L54) illustrates the breaking nature of this change.
+* Bug fix related to targeting .NET 4.6.1 ([#74](https://github.com/tmenier/Flurl/issues/74), thanks @kroniak for the fix)
+
+## Flurl.Http 0.7.0
+This release primarily addresses concerns with global config settings. Libraries and applications interacting with multiple APIs should avoid using global scope for these settings. They can now be set at the `FlurlClient` scope.
+* BREAKING: `FlurlHttpConfigurationOptions` renamed to `FlurlHttpSettings`.
+* BREAKING: `FlurlHttp.Configuration` renamed to `FlurlHttp.GlobalSettings`.
+* BREAKING: `CapturedJsonContent` and `CapturedUrlEncodedContent` constructors take `string` instead of `object` (no longer responsible for serializing).
+* BREAKING: `FlurlClient.AllowedHttpStatusRanges` removed (set via `FlurlClient.Settings`).
+* NEW: All global settings available `FlurlHttp.Configure` now available via `FlurlClient.ConfigureClient` method (and `Url.ConfigureClient` and `string.ConfigureClient` extensions), and via `FlurlClient.Settings` property.
+* NEW: `ISerializer` interface with default/swap-able implementations for `FlurlHttpSettings.JsonSerializer` and `FlurlHttpSettings.UrlEncodedSerializer`.
