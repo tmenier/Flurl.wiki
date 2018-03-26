@@ -1,4 +1,4 @@
-_**NOTE: Current release notes have moved to [Releases](https://github.com/tmenier/Flurl/releases).**_
+_**NOTE: These are very old. Current release notes have moved to [Releases](https://github.com/tmenier/Flurl/releases).**_
 
 ## Flurl.Http 0.9.0
 This release addresses thread safety with a shared instance of FlurlClient ([#66](https://github.com/tmenier/Flurl/issues/66)).
